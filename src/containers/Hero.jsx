@@ -45,10 +45,11 @@ export default function Hero({onOpenChat}) {
   return (
     <section id="top" className="hero">
       <div className="hero-bg" aria-hidden="true">
-        <span className="orb orb-a" />
-        <span className="orb orb-b" />
-        <span className="orb orb-c" />
-        <span className="hero-grid" />
+        <span className="blob blob-a" />
+        <span className="blob blob-b" />
+        <span className="blob blob-c" />
+        <span className="blob blob-d" />
+        <span className="hero-grain" />
       </div>
 
       <div className="container hero-inner">
@@ -65,24 +66,35 @@ export default function Hero({onOpenChat}) {
           </h1>
           <p className="hero-pitch hero-in" style={{"--d": 2}}>{profile.pitch}</p>
           <div className="hero-ctas hero-in" style={{"--d": 3}}>
-            <a className="btn btn-gold" href="#contact">Let's talk <span className="btn-arrow" aria-hidden="true">→</span></a>
-            <button className="btn btn-ghost hero-ghost" onClick={onOpenChat}>Ask my AI assistant</button>
+            <a className="btn btn-white" href="#contact">Let's talk <span className="btn-arrow" aria-hidden="true">→</span></a>
+            <button className="btn btn-glass" onClick={onOpenChat}>Ask my AI assistant</button>
             {profile.resumeLink && (
-              <a className="btn btn-ghost hero-ghost" href={profile.resumeLink} target="_blank" rel="noreferrer">Résumé</a>
+              <a className="btn btn-glass" href={profile.resumeLink} target="_blank" rel="noreferrer">Résumé</a>
             )}
           </div>
           <p className="hero-meta hero-in" style={{"--d": 4}}>📍 {profile.location} · {profile.availability}</p>
         </div>
 
         <aside className="hero-card hero-in" style={{"--d": 2}} aria-label="Snapshot">
+          <div className="widget-head">
+            <span className="widget-avatar" aria-hidden="true">RW</span>
+            <div>
+              <strong>{profile.shortName}</strong>
+              <span>Snapshot</span>
+            </div>
+          </div>
           {[
-            ["Now", "Pricing & Cost Analytics Consultant"],
-            ["Studying", "MS Business Analytics, ASU W. P. Carey"],
-            ["Published", "IEEE ICCSAI 2025 · JECRA 2025"],
-            ["Toolkit", "SQL · Power BI · Tableau · Python · LangChain · AWS"]
-          ].map(([k, v], i) => (
+            ["💼", "tile-blue", "Now", "Pricing & Cost Analytics Consultant"],
+            ["🎓", "tile-orange", "Studying", "MS Business Analytics, ASU W. P. Carey"],
+            ["📄", "tile-pink", "Published", "IEEE ICCSAI 2025 · JECRA 2025"],
+            ["🧰", "tile-green", "Toolkit", "SQL · Power BI · Tableau · Python · LangChain · AWS"]
+          ].map(([icon, tile, k, v], i) => (
             <div className="hero-card-row" key={k} style={{"--r": i}}>
-              <span>{k}</span><strong>{v}</strong>
+              <span className={`app-icon sm ${tile}`} aria-hidden="true">{icon}</span>
+              <div>
+                <span>{k}</span>
+                <strong>{v}</strong>
+              </div>
             </div>
           ))}
         </aside>
