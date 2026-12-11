@@ -1,0 +1,11 @@
+.metrics { margin-top: -48px; position: relative; z-index: 2; }
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.metric { padding: 24px 20px; border-right: 1px solid var(--line); }
+.metric:last-child { border-right: 0; }
+.metric-value { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--primary); }
+[data-theme="dark"] .metric-value { color: var(--gold-400); }
+.metric-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+@media (max-width: 700px) { .metric { border-right: 0; border-bottom: 1px solid var(--line); } }
