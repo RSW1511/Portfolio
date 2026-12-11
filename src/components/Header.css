@@ -30,3 +30,9 @@
   .nav.open { display: flex; }
   .nav a { padding: 14px 20px; border-top: 1px solid var(--line); }
 }
+
+.brand-mark { transition: transform 0.5s var(--ease-spring), box-shadow 0.3s ease; }
+.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); box-shadow: 0 6px 16px rgba(201, 162, 74, 0.35); }
+.icon-btn { transition: transform 0.3s var(--ease-spring), border-color 0.2s ease; }
+.icon-btn:hover { transform: rotate(18deg); border-color: var(--gold-500); }
+.menu-btn:hover { transform: none; }
