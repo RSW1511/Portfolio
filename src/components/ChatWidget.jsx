@@ -105,14 +105,13 @@ export default function ChatWidget({open, setOpen}) {
       {open && (
         <div className="chat-panel" role="dialog" aria-label={`Chat with ${profile.shortName}'s AI assistant`}>
           <header className="chat-head">
-            <div>
+            <button className="chat-head-btn" onClick={reset} aria-label="Start a new conversation" title="New conversation">↺</button>
+            <div className="chat-head-id">
+              <span className="chat-avatar" aria-hidden="true">RW</span>
               <strong>Ask about {profile.shortName}</strong>
               <span>AI assistant · answers from his portfolio</span>
             </div>
-            <div className="chat-head-actions">
-              <button onClick={reset} aria-label="Start a new conversation" title="New conversation">↺</button>
-              <button onClick={() => setOpen(false)} aria-label="Close chat">✕</button>
-            </div>
+            <button className="chat-head-btn chat-done" onClick={() => setOpen(false)} aria-label="Close chat">Done</button>
           </header>
           <div className="chat-list" ref={listRef} aria-live="polite">
             {messages.map((m, i) => (
@@ -137,7 +136,7 @@ export default function ChatWidget({open, setOpen}) {
               disabled={busy || blocked}
               aria-label="Your question"
             />
-            <button className="btn btn-gold" disabled={busy || blocked || !input.trim()}>Send</button>
+            <button className="chat-send" disabled={busy || blocked || !input.trim()} aria-label="Send">↑</button>
           </form>
           <p className="chat-foot">
             AI answers can be imperfect; confirm details with Rohan.
