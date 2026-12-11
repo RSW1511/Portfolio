@@ -1,23 +1,27 @@
-.metrics { margin-top: -48px; position: relative; z-index: 2; }
-.metrics-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+/* Impact numbers as a row of iOS home-screen widgets overlapping the wallpaper. */
+.metrics { margin-top: -56px; position: relative; z-index: 2; }
+.metrics-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.metric {
+  --c: var(--blue);
+  position: relative; background: var(--surface); border-radius: 22px; padding: 18px 16px 16px;
+  box-shadow: var(--shadow-lift);
+  animation: fade-in-up 0.8s var(--ease-out) backwards; animation-delay: calc(var(--i) * 70ms + 250ms);
+  transition: transform 0.45s var(--ease-spring);
 }
-.metric { padding: 24px 20px; border-right: 1px solid var(--line); }
-.metric:last-child { border-right: 0; }
-.metric-value { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--primary); }
-[data-theme="dark"] .metric-value { color: var(--gold-400); }
-.metric-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
-@media (max-width: 700px) { .metric { border-right: 0; border-bottom: 1px solid var(--line); } }
-.metrics-grid { animation: fade-in-up 0.8s var(--ease-out) 0.2s backwards; overflow: hidden; }
-.metric { position: relative; transition: background 0.3s ease; }
+.metric:hover { transform: translateY(-4px) scale(1.02); }
 .metric::before {
-  content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 2px;
-  background: var(--gold-500); transform: scaleX(0); transform-origin: left;
-  transition: transform 0.4s var(--ease-out);
+  content: ""; display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-bottom: 14px;
 }
-@media (hover: hover) {
-  .metric:hover { background: color-mix(in srgb, var(--gold-500) 6%, var(--surface)); }
-  .metric:hover::before { transform: scaleX(1); }
+.metric:nth-child(6n + 1) { --c: var(--blue); }
+.metric:nth-child(6n + 2) { --c: var(--green); }
+.metric:nth-child(6n + 3) { --c: var(--orange); }
+.metric:nth-child(6n + 4) { --c: var(--purple); }
+.metric:nth-child(6n + 5) { --c: var(--pink); }
+.metric:nth-child(6n + 6) { --c: var(--teal); }
+.metric-value {
+  font-family: var(--font-display); font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;
+  color: var(--c); font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.metric-value { font-variant-numeric: tabular-nums; }
+.metric-label { font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 6px; }
+@media (max-width: 1000px) { .metrics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .metric-value { font-size: 26px; } }
