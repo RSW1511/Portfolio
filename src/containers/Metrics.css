@@ -9,3 +9,15 @@
 [data-theme="dark"] .metric-value { color: var(--gold-400); }
 .metric-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
 @media (max-width: 700px) { .metric { border-right: 0; border-bottom: 1px solid var(--line); } }
+.metrics-grid { animation: fade-in-up 0.8s var(--ease-out) 0.2s backwards; overflow: hidden; }
+.metric { position: relative; transition: background 0.3s ease; }
+.metric::before {
+  content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 2px;
+  background: var(--gold-500); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+@media (hover: hover) {
+  .metric:hover { background: color-mix(in srgb, var(--gold-500) 6%, var(--surface)); }
+  .metric:hover::before { transform: scaleX(1); }
+}
+.metric-value { font-variant-numeric: tabular-nums; }
