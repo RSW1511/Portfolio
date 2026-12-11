@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import {profile} from "../portfolio.js";
+import {useScrollSpy} from "../hooks.js";
 import "./Header.css";
 
 const NAV = [
@@ -10,10 +11,12 @@ const NAV = [
   ["education", "Education"],
   ["contact", "Contact"]
 ];
+const NAV_IDS = NAV.map(([id]) => id);
 
 export default function Header({theme, onToggleTheme}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const active = useScrollSpy(NAV_IDS);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -31,7 +34,15 @@ export default function Header({theme, onToggleTheme}) {
         </a>
         <nav className={`nav${open ? " open" : ""}`} aria-label="Main">
           {NAV.map(([id, label]) => (
-            <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
+            <a
+              key={id}
+              href={`#${id}`}
+              className={active === id ? "active" : undefined}
+              aria-current={active === id ? "true" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {label}
+            </a>
           ))}
         </nav>
         <div className="header-actions">
