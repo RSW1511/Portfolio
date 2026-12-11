@@ -1,14 +1,11 @@
-.timeline { list-style: none; margin: 0; padding: 0 0 0 28px; border-left: 2px solid var(--line); }
-.timeline-item { position: relative; margin-bottom: 24px; }
-.timeline-dot {
-  position: absolute; left: -36px; top: 28px; width: 14px; height: 14px; border-radius: 50%;
-  background: var(--gold-500); box-shadow: 0 0 0 4px var(--bg);
-}
-.job-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
-.job-head h3 { font-size: 22px; }
-.job-company { margin: 4px 0 0; font-weight: 600; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.job-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 14px; }
+.job-title { min-width: 0; }
+.job-head h3 { font-size: 21px; }
+.job-company { margin: 3px 0 0; font-weight: 500; }
 .job-company span { font-weight: 400; color: var(--muted); }
-.job-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 14px; color: var(--muted); }
-.job-points { margin: 0 0 16px; padding-left: 18px; }
+.job-meta { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.job-points { margin: 0 0 16px; padding-left: 20px; }
 .job-points li { margin-bottom: 6px; }
-@media (max-width: 640px) { .job-meta { align-items: flex-start; } }
+.job-points li::marker { color: var(--gray); }
+@media (min-width: 761px) { .job-points, .job .tags { margin-left: 68px; } }
