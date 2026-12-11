@@ -93,10 +93,6 @@ export default function Hero({onOpenChat}) {
           {[...TICKER, ...TICKER].map((s, i) => <span key={i}>{s}</span>)}
         </div>
       </div>
-
-      <a className="scroll-cue" href="#about" aria-label="Scroll to About">
-        <span />
-      </a>
     </section>
   );
 }

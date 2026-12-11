@@ -117,18 +117,8 @@
 .ticker-track span::before { content: "◆"; color: var(--gold-500); font-size: 9px; margin-right: 40px; vertical-align: 2px; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
-/* ---------- Scroll cue ---------- */
-.scroll-cue {
-  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
-  width: 22px; height: 34px; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 12px;
-}
-.scroll-cue span {
-  position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px;
-  background: var(--gold-400); animation: cue 1.8s ease-in-out infinite;
-}
-@keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 80%, 100% { opacity: 0; transform: translateY(12px); } }
-
 @media (max-width: 900px) {
+  .hero { padding-top: 56px; }
   .hero-inner { grid-template-columns: 1fr; }
   .orb-c { display: none; }
 }
