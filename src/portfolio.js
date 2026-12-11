@@ -184,6 +184,21 @@ export const publications = [
       {label: "IEEE Xplore", url: "https://ieeexplore.ieee.org/document/11064134"},
       {label: "DOI", url: "https://doi.org/10.1109/ICCSAI64074.2025.11064134"}
     ]
+  },
+  {
+    title: "E-Commerce Recommendation and Price Optimization Using DNN",
+    venue: "Journal of Emerging Computer Research and Applications (JECRA), Vol. 2, Issue 1, Alborear Press",
+    date: "January 2025",
+    pages: "pp. 1–10",
+    authors: "R. Waghode, M. Jamsutkar, V. Joshi, A. Dhumal, P. Pangarkar",
+    role: "First & Corresponding Author",
+    summary:
+      "A hybrid e-commerce recommendation engine that scores user interests from tagged interactions, adds a feedback loop so users can down-weight unwanted tags, and clusters users and product categories with cosine similarity to cut comparisons and raise simulated accuracy to about 81% at tight thresholds. A deep neural network layer recommends optimized prices from each product's price range and pricing strategy.",
+    doi: "",
+    links: [
+      {label: "Read paper (PDF)", url: "https://www.alborearpress.com/jecra/p/Jan25/JECRA11.pdf"},
+      {label: "Journal", url: "https://alborearpress.com/jecra/jecraHome"}
+    ]
   }
 ];
 
@@ -278,9 +293,12 @@ export const projects = [
     featured: false,
     problem: "E-commerce sellers need prices that respond to demand.",
     approach: "Deep-learning system that models demand signals and price elasticity to recommend optimal prices.",
-    impact: "Demand-aware pricing recommendations for sellers.",
+    impact: "Demand-aware pricing recommendations for sellers; the approach is published in JECRA (2025).",
     stack: ["Python", "TensorFlow", "Pandas"],
-    links: [{label: "GitHub", url: "https://github.com/RSW1511/price_optimization_ondc"}]
+    links: [
+      {label: "GitHub", url: "https://github.com/RSW1511/price_optimization_ondc"},
+      {label: "Paper", url: "https://www.alborearpress.com/jecra/p/Jan25/JECRA11.pdf"}
+    ]
   },
   {
     name: "Tag-Based Recommendation Engine",
@@ -288,9 +306,12 @@ export const projects = [
     featured: false,
     problem: "Product owners need recommendations they can explain and tune.",
     approach: "Django recommender built on product tags with a modular, explainable design.",
-    impact: "Transparent recommendations that non-technical owners can adjust.",
+    impact: "Transparent recommendations that non-technical owners can adjust; the engine design is published in JECRA (2025).",
     stack: ["Python", "Django"],
-    links: [{label: "GitHub", url: "https://github.com/RSW1511/recommendation-engine"}]
+    links: [
+      {label: "GitHub", url: "https://github.com/RSW1511/recommendation-engine"},
+      {label: "Paper", url: "https://www.alborearpress.com/jecra/p/Jan25/JECRA11.pdf"}
+    ]
   },
   {
     name: "Violence & Incident Detection",

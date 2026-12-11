@@ -6,7 +6,7 @@ export default function Publications() {
     <Section id="publications" eyebrow="Research" title="Publications">
       <div className="grid">
         {publications.map(pub => (
-          <article className="card" key={pub.doi} style={{borderLeft: "4px solid var(--gold-500)"}}>
+          <article className="card" key={pub.title} style={{borderLeft: "4px solid var(--gold-500)"}}>
             <span className="eyebrow">{pub.date} · {pub.role}</span>
             <h3 style={{fontSize: 24}}>
               <a href={pub.links[0].url} target="_blank" rel="noreferrer" style={{textDecoration: "none"}}>{pub.title}</a>
@@ -18,7 +18,7 @@ export default function Publications() {
               {pub.links.map(l => (
                 <a key={l.url} className="link-arrow" href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>
               ))}
-              <span className="tag">DOI {pub.doi}</span>
+              {pub.doi && <span className="tag">DOI {pub.doi}</span>}
             </div>
           </article>
         ))}

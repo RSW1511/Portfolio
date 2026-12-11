@@ -78,7 +78,7 @@ export default function Hero({onOpenChat}) {
           {[
             ["Now", "Pricing & Cost Analytics Consultant"],
             ["Studying", "MS Business Analytics, ASU W. P. Carey"],
-            ["Published", "IEEE ICCSAI 2025 (C3, LLM code editor)"],
+            ["Published", "IEEE ICCSAI 2025 · JECRA 2025"],
             ["Toolkit", "SQL · Power BI · Tableau · Python · LangChain · AWS"]
           ].map(([k, v], i) => (
             <div className="hero-card-row" key={k} style={{"--r": i}}>
