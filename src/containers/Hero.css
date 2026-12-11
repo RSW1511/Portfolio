@@ -1,0 +1,27 @@
+.hero {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(201, 162, 74, 0.22), transparent 60%),
+    linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 55%, var(--navy-700) 100%);
+  color: #fff;
+  padding: 96px 0 104px;
+}
+.hero-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 6vw, 64px); }
+.hero-role {
+  display: block; font-family: var(--font-body); font-size: clamp(18px, 2.4vw, 24px);
+  font-weight: 500; color: var(--gold-400); margin-top: 10px; animation: fadeUp 0.5s ease;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.hero-pitch { font-size: 18px; color: #d4dbe7; max-width: 620px; margin: 22px 0 28px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-ghost { color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+.hero-meta { font-size: 14px; color: #a9b5c9; margin-top: 22px; }
+.hero-card {
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius); padding: 8px 24px; backdrop-filter: blur(6px);
+}
+.hero-card-row { display: grid; gap: 2px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.hero-card-row:last-child { border-bottom: 0; }
+.hero-card-row span { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-400); }
+.hero-card-row strong { font-weight: 500; }
+@media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } }
