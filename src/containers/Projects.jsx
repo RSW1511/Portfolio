@@ -3,11 +3,19 @@ import Section from "../components/Section.jsx";
 import {projects, profile} from "../portfolio.js";
 import "./Projects.css";
 
-function ProjectCard({p}) {
+const TILES = ["tile-blue", "tile-pink", "tile-purple", "tile-orange", "tile-green", "tile-teal", "tile-indigo", "tile-red"];
+
+function ProjectCard({p, index}) {
+  const letter = p.name.replace(/[^A-Za-z]/g, "")[0];
   return (
     <article className={`card project${p.featured ? " featured" : ""}`}>
-      <span className="eyebrow">{p.category}</span>
-      <h3>{p.name}</h3>
+      <header className="project-head">
+        <span className={`app-icon ${TILES[index % TILES.length]}`} aria-hidden="true">{letter}</span>
+        <div style={{minWidth: 0}}>
+          <span className="eyebrow">{p.category}</span>
+          <h3>{p.name}</h3>
+        </div>
+      </header>
       <dl className="case">
         <dt>Problem</dt><dd>{p.problem}</dd>
         <dt>Approach</dt><dd>{p.approach}</dd>
@@ -26,6 +34,7 @@ function ProjectCard({p}) {
 
 export default function Projects() {
   const [showAll, setShowAll] = useState(false);
+  const featuredCount = projects.filter(p => p.featured).length;
   const list = showAll ? projects : projects.filter(p => p.featured);
   return (
     <Section
@@ -35,13 +44,15 @@ export default function Projects() {
       title="Selected projects"
       intro="Each project is framed the way a business reads it: the problem, what I did, and what changed."
     >
-      <div className="grid grid-2">
-        {list.map(p => <ProjectCard p={p} key={p.name} />)}
+      <div className="segmented" role="tablist" aria-label="Project filter">
+        <span className="segmented-thumb" style={{transform: `translateX(${showAll ? 100 : 0}%)`}} aria-hidden="true" />
+        <button role="tab" aria-selected={!showAll} onClick={() => setShowAll(false)}>Featured ({featuredCount})</button>
+        <button role="tab" aria-selected={showAll} onClick={() => setShowAll(true)}>All ({projects.length})</button>
+      </div>
+      <div className="grid grid-2" key={showAll ? "all" : "featured"}>
+        {list.map((p, i) => <ProjectCard p={p} index={i} key={p.name} />)}
       </div>
       <div className="projects-more">
-        <button className="btn btn-primary" onClick={() => setShowAll(s => !s)}>
-          {showAll ? "Show featured only" : `Show all ${projects.length} projects`}
-        </button>
         <a className="btn btn-ghost" href={profile.social.github} target="_blank" rel="noreferrer">More on GitHub ↗</a>
       </div>
     </Section>

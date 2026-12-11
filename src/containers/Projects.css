@@ -1,10 +1,28 @@
 .project { display: flex; flex-direction: column; gap: 14px; }
-.project h3 { font-size: 22px; margin-top: -4px; }
-.project.featured { border-top: 3px solid var(--gold-500); }
-.case { margin: 0; display: grid; grid-template-columns: 90px 1fr; gap: 8px 14px; font-size: 15px; }
-.case dt { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
+.project-head { display: flex; gap: 14px; align-items: flex-start; }
+.project-head .eyebrow { margin-bottom: 2px; font-size: 12px; }
+.project h3 { font-size: 20px; }
+.case { margin: 0; display: grid; grid-template-columns: 84px 1fr; gap: 8px 14px; font-size: 15px; }
+.case dt { font-weight: 600; color: var(--muted); font-size: 13px; padding-top: 1px; }
 .case dd { margin: 0; }
-.project-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: auto; }
-.project-note { font-size: 13px; color: var(--muted); font-style: italic; }
-.projects-more { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
-@media (max-width: 520px) { .case { grid-template-columns: 1fr; } }
+.project-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: auto; padding-top: 4px; }
+.project-note { font-size: 13px; color: var(--muted); }
+.projects-more { display: flex; justify-content: center; margin-top: 28px; }
+
+/* iOS segmented control */
+.segmented {
+  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin-bottom: 20px;
+  padding: 2px; border-radius: 9px; background: var(--fill); min-width: 280px;
+}
+.segmented button {
+  position: relative; z-index: 1; border: 0; background: none; cursor: pointer; font: inherit;
+  font-size: 14px; font-weight: 500; color: var(--ink); padding: 6px 16px; border-radius: 7px;
+}
+.segmented button[aria-selected="true"] { font-weight: 600; }
+.segmented-thumb {
+  position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 7px;
+  background: var(--surface); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+  transition: transform 0.45s var(--ease-spring);
+}
+[data-theme="dark"] .segmented-thumb { background: #636366; }
+@media (max-width: 520px) { .case { grid-template-columns: 1fr; gap: 2px; } .case dd { margin-bottom: 8px; } .segmented { width: 100%; } }
