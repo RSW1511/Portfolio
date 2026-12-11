@@ -1,0 +1,144 @@
+/*
+ * Motion layer. Everything here is decorative: the site reads the same with
+ * it switched off, and it is switched off for prefers-reduced-motion.
+ * Easing and timing are kept short and calm so the page feels lively
+ * without distracting from the content.
+ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-400));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll, 0));
+  pointer-events: none;
+}
+
+/* ---------- Staggered reveal of cards inside a section ----------
+ * A one-off animation (fill: backwards) rather than a transition, so the
+ * stagger delay never holds back the hover lift afterwards. */
+.reveal .grid > *,
+.reveal .timeline-item { opacity: 0; }
+.reveal.visible .grid > *,
+.reveal.visible .timeline-item {
+  opacity: 1;
+  animation: fade-in-up 0.7s var(--ease-out) backwards;
+}
+.reveal.visible .grid > :nth-child(2), .reveal.visible .timeline-item:nth-child(2) { animation-delay: 80ms; }
+.reveal.visible .grid > :nth-child(3), .reveal.visible .timeline-item:nth-child(3) { animation-delay: 160ms; }
+.reveal.visible .grid > :nth-child(4), .reveal.visible .timeline-item:nth-child(4) { animation-delay: 240ms; }
+.reveal.visible .grid > :nth-child(5), .reveal.visible .timeline-item:nth-child(5) { animation-delay: 320ms; }
+.reveal.visible .grid > :nth-child(6), .reveal.visible .timeline-item:nth-child(6) { animation-delay: 400ms; }
+.reveal.visible .grid > :nth-child(n+7) { animation-delay: 460ms; }
+
+/* Section heading: eyebrow line grows in, title rises. */
+.section-head .eyebrow { position: relative; padding-left: 0; transition: padding 0.6s var(--ease-out); }
+.section-head .eyebrow::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 0; height: 2px;
+  background: var(--accent); transition: width 0.6s var(--ease-out) 0.15s;
+}
+.reveal.visible .section-head .eyebrow { padding-left: 34px; }
+.reveal.visible .section-head .eyebrow::before { width: 24px; }
+
+/* ---------- Cards: lift, gold edge and a cursor spotlight ---------- */
+.card {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s ease;
+}
+.card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 162, 74, 0.13), transparent 45%);
+  opacity: 0; transition: opacity 0.35s ease; pointer-events: none;
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--gold-500) 45%, var(--line));
+    box-shadow: 0 18px 40px rgba(11, 31, 58, 0.14);
+  }
+  .card:hover::after { opacity: 1; }
+  [data-theme="dark"] .card:hover { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+}
+
+/* Tags warm up on hover. */
+.tag { transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-spring); }
+.tag:hover {
+  background: color-mix(in srgb, var(--gold-500) 16%, var(--surface-2));
+  border-color: color-mix(in srgb, var(--gold-500) 40%, var(--line));
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* ---------- Buttons: shine sweep and press feedback ---------- */
+.btn { position: relative; overflow: hidden; }
+.btn::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg); transition: left 0.6s var(--ease-out); pointer-events: none;
+}
+.btn:hover::before { left: 120%; }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn-gold:hover { box-shadow: 0 8px 24px rgba(201, 162, 74, 0.35); }
+
+/* Arrow links: the arrow slides on hover. */
+.link-arrow { display: inline-flex; align-items: center; transition: gap 0.25s var(--ease-out), color 0.2s ease; gap: 2px; }
+.link-arrow:hover { gap: 6px; }
+
+/* ---------- Nav: animated underline and active section ---------- */
+.nav a { position: relative; transition: color 0.2s ease; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+.nav a:hover::after, .nav a.active::after { transform: scaleX(1); }
+.nav a.active { color: var(--ink); }
+@media (max-width: 860px) {
+  .nav a::after { display: none; }
+  .nav a.active { color: var(--accent); }
+}
+
+/* ---------- Timeline: line draws down as it scrolls in, dots pulse ---------- */
+.timeline { position: relative; border-left-color: transparent; }
+.timeline::before {
+  content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: 100%;
+  background: linear-gradient(var(--gold-500), var(--line) 85%);
+  transform: scaleY(0); transform-origin: top; transition: transform 1.6s var(--ease-out);
+}
+.reveal.visible .timeline::before { transform: scaleY(1); }
+.timeline-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--gold-500); animation: dot-pulse 2.8s ease-out infinite;
+}
+.timeline-item:nth-child(2) .timeline-dot::after { animation-delay: 0.5s; }
+.timeline-item:nth-child(3) .timeline-dot::after { animation-delay: 1s; }
+.timeline-item:nth-child(4) .timeline-dot::after { animation-delay: 1.5s; }
+.timeline-item:nth-child(5) .timeline-dot::after { animation-delay: 2s; }
+@keyframes dot-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* ---------- Generic keyframes ---------- */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Reduced motion: keep everything static and visible ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+  .reveal .grid > *, .reveal .timeline-item { opacity: 1; }
+  .timeline::before { transform: none; }
+  .scroll-progress { display: none; }
+}
