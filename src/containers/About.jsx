@@ -10,7 +10,6 @@ export default function About() {
     <Section
       id="about"
       title="What I bring"
-      intro="I sit between the business and the data: I translate goals into requirements and KPIs, build the pipelines and dashboards, and close the loop with recommendations that change how a team works."
     >
       <div className="grid grid-2">
         {valueProps.map((v, idx) => {

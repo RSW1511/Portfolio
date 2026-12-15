@@ -5,7 +5,7 @@
   overflow: hidden;
   background: var(--hero-bg);
   color: var(--hero-ink);
-  padding: 88px 0 0;
+  padding: 88px 0 136px;
 }
 
 /* ---------- Wallpaper ---------- */
@@ -72,23 +72,8 @@
 .hero-card-row div span { font-size: 13px; font-weight: 500; color: color-mix(in srgb, var(--hero-ink) 76%, transparent); }
 .hero-card-row strong { font-weight: 500; font-size: 15px; }
 
-/* ---------- Toolkit ticker ---------- */
-.ticker {
-  position: relative; margin-top: 64px; padding: 14px 0 72px; overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, var(--shade) 10%, var(--shade) 90%, transparent);
-}
-.ticker-track { display: flex; gap: 28px; width: max-content; animation: ticker 60s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-.ticker-track span { font-size: 14px; font-weight: 500; color: color-mix(in srgb, var(--hero-ink) 70%, transparent); white-space: nowrap; }
-.ticker-track span::before { content: "•"; color: color-mix(in srgb, var(--hero-ink) 35%, transparent); margin-right: 28px; }
-@keyframes ticker { to { transform: translateX(-50%); } }
-
 @media (max-width: 900px) {
   .hero { padding-top: 48px; }
   .hero-inner { grid-template-columns: 1fr; }
   .blob-d { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
-  .ticker-track span:nth-child(n + 15) { display: none; }
 }

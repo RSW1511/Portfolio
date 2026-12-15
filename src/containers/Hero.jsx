@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {profile, skillGroups} from "../portfolio.js";
+import {profile} from "../portfolio.js";
 import Icon from "../components/Icon.jsx";
 import "./Hero.css";
 
@@ -37,8 +37,6 @@ function useTypedRoles(roles, {type = 55, erase = 30, hold = 1800} = {}) {
 
   return text;
 }
-
-const TICKER = [...new Set(skillGroups.flatMap(g => g.skills))];
 
 export default function Hero({onOpenChat}) {
   const role = useTypedRoles(profile.roles);
@@ -82,9 +80,8 @@ export default function Hero({onOpenChat}) {
           </div>
           {[
             ["briefcase", "tile-blue", "Now", "Pricing & Cost Analytics Consultant"],
-            ["cap", "tile-orange", "Studying in Tempe, AZ", "MS Business Analytics, ASU, graduating Dec 2026"],
-            ["doc", "tile-pink", "Published", "IEEE ICCSAI 2025 and JECRA 2025"],
-            ["wrench", "tile-green", "Toolkit", "SQL, Power BI, Tableau, Python, LangChain, AWS"]
+            ["cap", "tile-orange", "Studying", "MS Business Analytics, ASU"],
+            ["doc", "tile-pink", "Published", "IEEE, JECRA"]
           ].map(([icon, tile, k, v], i) => (
             <div className="hero-card-row" key={k} style={{"--r": i}}>
               <span className={`app-icon sm ${tile}`} aria-hidden="true"><Icon name={icon} size={16} /></span>
@@ -97,11 +94,6 @@ export default function Hero({onOpenChat}) {
         </aside>
       </div>
 
-      <div className="ticker" aria-hidden="true">
-        <div className="ticker-track">
-          {[...TICKER, ...TICKER].map((s, i) => <span key={i}>{s}</span>)}
-        </div>
-      </div>
     </section>
   );
 }
