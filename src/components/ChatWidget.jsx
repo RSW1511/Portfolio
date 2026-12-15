@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from "react";
 import {chatConfig, profile} from "../portfolio.js";
+import Icon from "./Icon.jsx";
 import "./ChatWidget.css";
 
 const STORAGE_KEY = "rw-chat-history";
@@ -100,7 +101,7 @@ export default function ChatWidget({open, setOpen}) {
   return (
     <>
       <button className={`chat-fab${open ? " hidden" : ""}`} onClick={() => setOpen(true)} aria-label="Open AI assistant">
-        <span aria-hidden="true">💬</span> Ask about Rohan
+        <Icon name="chat" size={18} /> Ask about Rohan
       </button>
       {open && (
         <div className="chat-panel" role="dialog" aria-label={`Chat with ${profile.shortName}'s AI assistant`}>
@@ -109,7 +110,7 @@ export default function ChatWidget({open, setOpen}) {
             <div className="chat-head-id">
               <span className="chat-avatar" aria-hidden="true">RW</span>
               <strong>Ask about {profile.shortName}</strong>
-              <span>AI assistant · answers from his portfolio</span>
+              <span>AI assistant, answers from his portfolio</span>
             </div>
             <button className="chat-head-btn chat-done" onClick={() => setOpen(false)} aria-label="Close chat">Done</button>
           </header>
@@ -140,7 +141,7 @@ export default function ChatWidget({open, setOpen}) {
           </form>
           <p className="chat-foot">
             AI answers can be imperfect; confirm details with Rohan.
-            {usage && ` · Usage $${usage.spent.toFixed(2)} of $${usage.cap.toFixed(2)}`}
+            {usage && <span className="chat-usage">Used ${usage.spent.toFixed(2)} of ${usage.cap.toFixed(2)}</span>}
           </p>
         </div>
       )}

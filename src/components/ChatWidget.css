@@ -76,7 +76,8 @@
 }
 .chat-send:active { transform: scale(0.88); }
 .chat-send:disabled { opacity: 0.35; cursor: not-allowed; }
-.chat-foot { margin: 0; padding: 0 16px 12px; font-size: 11.5px; color: var(--muted); text-align: center; }
+.chat-foot { margin: 0; padding: 0 16px 12px; font-size: 12px; color: var(--muted); text-align: center; }
+.chat-usage { display: block; }
 
 .typing { display: inline-flex; gap: 4px; padding: 4px 0; }
 .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--gray); animation: blink 1.2s infinite; }
