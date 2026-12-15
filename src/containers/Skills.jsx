@@ -1,40 +1,29 @@
-import Section from "../components/Section.jsx";
 import {skillGroups} from "../portfolio.js";
-import Icon from "../components/Icon.jsx";
 import Disclosure from "../components/Disclosure.jsx";
+import "./About.css";
 
 const SHOWN = 4;
 
-const ICONS = [["trend", "tile-blue"], ["cpu", "tile-purple"], ["cloud", "tile-teal"], ["compass", "tile-orange"]];
-
+/** Four kits as a ruled grid: the first tools in view, the rest one click away. */
 export default function Skills() {
   return (
-    <Section id="skills" alt title="Skills & toolkit">
-      <div className="grid grid-2">
-        {skillGroups.map((g, i) => {
-          const [icon, tile] = ICONS[i % ICONS.length];
-          return (
-            <article className="card" key={g.group}>
-              <div style={{display: "flex", alignItems: "center", gap: 12, marginBottom: 14}}>
-                <span className={`app-icon sm ${tile}`} aria-hidden="true"><Icon name={icon} size={16} /></span>
-                <h3 style={{fontSize: 19}}>{g.group}</h3>
-              </div>
-              <div className="tags">
-                {g.skills.slice(0, SHOWN).map(s => <span className="tag" key={s}>{s}</span>)}
-              </div>
+    <section id="skills" className="section well" aria-labelledby="skills-title">
+      <div className="container">
+        <h2 id="skills-title" className="kits-title">From SQL to LangChain</h2>
+        <div className="kits">
+          {skillGroups.map(g => (
+            <div className="kit" key={g.group}>
+              <h3>{g.group}</h3>
+              <ul className="kit-list">{g.skills.slice(0, SHOWN).map(s => <li key={s}>{s}</li>)}</ul>
               {g.skills.length > SHOWN && (
-                <div style={{marginTop: 12}}>
-                  <Disclosure label={`${g.skills.length - SHOWN} more`}>
-                    <div className="tags">
-                      {g.skills.slice(SHOWN).map(s => <span className="tag" key={s}>{s}</span>)}
-                    </div>
-                  </Disclosure>
-                </div>
+                <Disclosure label={`${g.skills.length - SHOWN} more`}>
+                  <ul className="kit-list">{g.skills.slice(SHOWN).map(s => <li key={s}>{s}</li>)}</ul>
+                </Disclosure>
               )}
-            </article>
-          );
-        })}
+            </div>
+          ))}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

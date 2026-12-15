@@ -1,2 +1,18 @@
-.value-card h3 { font-size: 21px; margin: 14px 0 6px; }
-.value-card p { color: var(--muted); margin: 0; font-size: 16px; }
+/* Hallmark · stamp and critique: see src/styles/global.css */
+.kits-title { margin-bottom: var(--space-xl); }
+.kits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--rule-bar) solid var(--color-ink); }
+.kit { display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-lg) var(--space-lg) 0; border-left: var(--rule-hair) solid var(--color-ink); min-width: 0; }
+.kit:first-child { padding-left: 0; border-left: 0; }
+.kit:last-child { padding-right: 0; }
+.kit h3 { font-size: var(--text-title); min-height: 2.1em; }
+.kit-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.kit-list li { padding-block: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
+@media (max-width: 60rem) {
+  .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
+  .kit:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .kit h3 { min-height: 0; }
+}
+@media (max-width: 40rem) {
+  .kits { grid-template-columns: minmax(0, 1fr); }
+  .kit { padding-inline: 0; border-left: 0; }
+}
