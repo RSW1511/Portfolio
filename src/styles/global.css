@@ -15,19 +15,55 @@
   --teal: #30b0c7;
   --yellow: #ffcc00;
   --gray: #8e8e93;
+  --yellow-tile: #ffb800;
+  --gray-tile: #636366;
 
-  --accent: var(--blue);
-  --accent-tint: rgba(0, 122, 255, 0.12);
+  /* Text-safe variants of the system colours (Apple's increased-contrast set). */
+  --blue-ink: #0062c4;
+  --green-ink: #248a3d;
+  --orange-ink: #c93400;
+  --purple-ink: #8944ab;
+  --pink-ink: #d30f45;
+  --teal-ink: #0071a4;
+
+  /* Neutrals: never pure white or black, a hair toward the blue anchor. */
+  --white: #fbfbfd;
+  --shade: #05050d;
+
+  --accent: var(--blue-ink);
+  --accent-fill: var(--blue-ink);
+  --on-accent: var(--white);
+  --accent-tint: rgba(0, 98, 196, 0.12);
   --ink: #1d1d1f;
   --muted: #6e6e73;
   --line: rgba(60, 60, 67, 0.16);
   --fill: rgba(120, 120, 128, 0.12);
   --bg: #f2f2f7;
-  --surface: #ffffff;
+  --surface: var(--white);
   --surface-2: #f2f2f7;
   --bar: rgba(249, 249, 249, 0.78);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
   --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.06), 0 18px 40px rgba(0, 0, 0, 0.12);
+  --shadow-thumb: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+  --shadow-knob: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06);
+  --shadow-sheet: 0 20px 50px rgba(0, 0, 0, 0.18);
+  --shadow-panel: 0 30px 80px rgba(0, 0, 0, 0.28);
+  --icon-edge: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+
+  /* Controls and chat */
+  --thumb: var(--surface);
+  --switch-off: rgba(120, 120, 128, 0.16);
+  --knob: var(--white);
+  --bubble-in: #e9e9eb;
+
+  /* Hero wallpaper (the same in both themes) */
+  --hero-bg: #0b1030;
+  --hero-ink: var(--white);
+  --blob-a: #0a84ff;
+  --blob-b: #bf5af2;
+  --blob-c: #ff375f;
+  --blob-d: #5e5ce6;
+  --live: #30d158;
 
   --radius: 22px;
   --radius-sm: 12px;
@@ -48,23 +84,37 @@
   --teal: #40c8e0;
   --yellow: #ffd60a;
   --gray: #98989d;
+  --gray-tile: #545458;
 
+  /* On dark grounds the bright system colours already read; links get a lighter blue. */
+  --blue-ink: #409cff;
+  --green-ink: var(--green);
+  --orange-ink: var(--orange);
+  --purple-ink: var(--purple);
+  --pink-ink: var(--pink);
+  --teal-ink: var(--teal);
+
+  --accent: var(--blue-ink);
+  --accent-fill: #0060df;
   --accent-tint: rgba(10, 132, 255, 0.18);
   --ink: #f5f5f7;
   --muted: rgba(235, 235, 245, 0.6);
   --line: rgba(84, 84, 88, 0.55);
   --fill: rgba(120, 120, 128, 0.24);
-  --bg: #000000;
+  --bg: #0a0a0c;
   --surface: #1c1c1e;
   --surface-2: #2c2c2e;
   --bar: rgba(22, 22, 23, 0.78);
   --shadow: none;
   --shadow-lift: 0 18px 40px rgba(0, 0, 0, 0.6);
+  --thumb: #636366;
+  --bubble-in: #26252a;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 
+html, body { overflow-x: clip; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
 
 body {
@@ -132,15 +182,14 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; let
   cursor: pointer;
   font-family: inherit;
 }
-.btn-filled { background: var(--accent); color: #fff; }
-.btn-primary { background: var(--accent); color: #fff; }
+.btn-filled, .btn-primary { background: var(--accent-fill); color: var(--on-accent); }
 .btn-ghost { background: var(--accent-tint); color: var(--accent); }
 .btn-glass {
-  background: rgba(255, 255, 255, 0.2); color: #fff;
+  background: color-mix(in srgb, var(--hero-ink) 20%, transparent); color: var(--hero-ink);
   -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--hero-ink) 35%, transparent);
 }
-.btn-white { background: #fff; color: #000; }
+.btn-white { background: var(--hero-ink); color: var(--hero-bg); }
 
 /* Capsule tags (tertiary fill) */
 .tag {
@@ -166,15 +215,15 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; let
   --tile: var(--blue);
   display: inline-grid; place-items: center; flex: none;
   width: 40px; height: 40px; border-radius: 10px;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--tile) 78%, #fff), var(--tile));
-  color: #fff; font-size: 19px; font-weight: 700; letter-spacing: -0.02em;
-  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tile) 82%, var(--white)), var(--tile));
+  color: var(--white); font-size: 19px; font-weight: 700; letter-spacing: -0.02em;
+  box-shadow: var(--icon-edge);
 }
 .app-icon.sm { width: 30px; height: 30px; border-radius: 7px; font-size: 15px; }
 .app-icon.lg { width: 52px; height: 52px; border-radius: 12px; font-size: 22px; }
 .tile-blue { --tile: var(--blue); } .tile-green { --tile: var(--green); } .tile-indigo { --tile: var(--indigo); }
 .tile-orange { --tile: var(--orange); } .tile-pink { --tile: var(--pink); } .tile-purple { --tile: var(--purple); }
-.tile-red { --tile: var(--red); } .tile-yellow { --tile: #ffb800; } .tile-teal { --tile: var(--teal); } .tile-gray { --tile: var(--gray); }
+.tile-red { --tile: var(--red); } .tile-yellow { --tile: var(--yellow-tile); } .tile-teal { --tile: var(--teal); } .tile-gray { --tile: var(--gray-tile); }
 
 /* ---------- Inset grouped list (Settings style) ---------- */
 .list-group { background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
@@ -192,12 +241,15 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; let
 .chevron { color: var(--gray); opacity: 0.6; font-size: 20px; font-weight: 500; line-height: 1; }
 a.list-row:hover { background: var(--fill); }
 
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+/* Visible by default; the hidden start state applies only once index.html's script adds .js. */
+.reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .reveal:not(.visible) { opacity: 0; transform: translateY(16px); }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  html, body { overflow-x: clip; }
+html { scroll-behavior: auto; }
+  .js .reveal:not(.visible) { opacity: 1; transform: none; }
+  .reveal { transition: none; }
 }
 
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; border-radius: 8px; }
