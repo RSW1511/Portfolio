@@ -96,7 +96,7 @@ export default function ChatWidget({open, setOpen}) {
         }
       }, abortRef.current.signal);
     } catch (e) {
-      if (e.name !== "AbortError") appendToLast(e.message || "Something went wrong.");
+      if (e.name !== "AbortError") appendToLast(e.message || "The assistant could not answer. Check your connection and try again, or email Rohan.");
     } finally {
       setBusy(false);
     }
