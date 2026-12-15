@@ -21,8 +21,7 @@
 .segmented button[aria-selected="true"] { font-weight: 600; }
 .segmented-thumb {
   position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 7px;
-  background: var(--surface); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+  background: var(--thumb); box-shadow: var(--shadow-thumb);
   transition: transform 0.45s var(--ease-spring);
 }
-[data-theme="dark"] .segmented-thumb { background: #636366; }
 @media (max-width: 520px) { .case { grid-template-columns: 1fr; gap: 2px; } .case dd { margin-bottom: 8px; } .segmented { width: 100%; } }

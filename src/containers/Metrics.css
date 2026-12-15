@@ -2,22 +2,19 @@
 .metrics { margin-top: -56px; position: relative; z-index: 2; }
 .metrics-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .metric {
-  --c: var(--blue);
+  --c: var(--blue-ink);
   position: relative; background: var(--surface); border-radius: 22px; padding: 18px 16px 16px;
   box-shadow: var(--shadow-lift);
   animation: fade-in-up 0.8s var(--ease-out) backwards; animation-delay: calc(var(--i) * 70ms + 250ms);
   transition: transform 0.45s var(--ease-spring);
 }
 .metric:hover { transform: translateY(-4px) scale(1.02); }
-.metric::before {
-  content: ""; display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-bottom: 14px;
-}
-.metric:nth-child(6n + 1) { --c: var(--blue); }
-.metric:nth-child(6n + 2) { --c: var(--green); }
-.metric:nth-child(6n + 3) { --c: var(--orange); }
-.metric:nth-child(6n + 4) { --c: var(--purple); }
-.metric:nth-child(6n + 5) { --c: var(--pink); }
-.metric:nth-child(6n + 6) { --c: var(--teal); }
+.metric:nth-child(6n + 1) { --c: var(--blue-ink); }
+.metric:nth-child(6n + 2) { --c: var(--green-ink); }
+.metric:nth-child(6n + 3) { --c: var(--orange-ink); }
+.metric:nth-child(6n + 4) { --c: var(--purple-ink); }
+.metric:nth-child(6n + 5) { --c: var(--pink-ink); }
+.metric:nth-child(6n + 6) { --c: var(--teal-ink); }
 .metric-value {
   font-family: var(--font-display); font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;
   color: var(--c); font-variant-numeric: tabular-nums; white-space: nowrap;
