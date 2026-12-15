@@ -60,6 +60,15 @@ export default function ChatWidget({open, setOpen}) {
   useEffect(() => { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); }, [messages]);
   useEffect(() => { listRef.current?.scrollTo({top: listRef.current.scrollHeight}); }, [messages, open]);
   useEffect(() => () => abortRef.current?.abort(), []);
+  // The hero carries its own "Ask the assistant" button, so the floating one waits until the work index is passed.
+  const [heroInView, setHeroInView] = useState(true);
+  useEffect(() => {
+    const hero = document.getElementById("top");
+    if (!hero) { setHeroInView(false); return; }
+    const io = new IntersectionObserver(([e]) => setHeroInView(e.isIntersecting), {rootMargin: "0px 0px -20% 0px"});
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
 
   async function ask(text) {
     const q = text.trim();
@@ -100,19 +109,18 @@ export default function ChatWidget({open, setOpen}) {
 
   return (
     <>
-      <button className={`chat-fab${open ? " hidden" : ""}`} onClick={() => setOpen(true)} aria-label="Open AI assistant">
+      <button type="button" className={`chat-fab${open || heroInView ? " hidden" : ""}`} onClick={() => setOpen(true)} aria-label="Open AI assistant">
         <Icon name="chat" size={18} /> Ask about Rohan
       </button>
       {open && (
         <div className="chat-panel" role="dialog" aria-label={`Chat with ${profile.shortName}'s AI assistant`}>
           <header className="chat-head">
-            <button className="chat-head-btn" onClick={reset} aria-label="Start a new conversation" title="New conversation">↺</button>
+            <button type="button" className="chat-head-btn" onClick={reset} aria-label="Start a new conversation">New</button>
             <div className="chat-head-id">
-              <span className="chat-avatar" aria-hidden="true">RW</span>
               <strong>Ask about {profile.shortName}</strong>
-              <span>AI assistant, answers from his portfolio</span>
+              <span>Answers from this portfolio</span>
             </div>
-            <button className="chat-head-btn chat-done" onClick={() => setOpen(false)} aria-label="Close chat">Done</button>
+            <button type="button" className="chat-head-btn chat-done" onClick={() => setOpen(false)} aria-label="Close chat">Close</button>
           </header>
           <div className="chat-list" ref={listRef} aria-live="polite">
             {messages.map((m, i) => (
@@ -123,7 +131,7 @@ export default function ChatWidget({open, setOpen}) {
             {messages.length === 1 && (
               <div className="chat-suggestions">
                 {chatConfig.suggestedQuestions.map(q => (
-                  <button key={q} onClick={() => ask(q)}>{q}</button>
+                  <button type="button" key={q} onClick={() => ask(q)}>{q}</button>
                 ))}
               </div>
             )}
@@ -137,7 +145,7 @@ export default function ChatWidget({open, setOpen}) {
               disabled={busy || blocked}
               aria-label="Your question"
             />
-            <button className="chat-send" disabled={busy || blocked || !input.trim()} aria-label="Send">↑</button>
+            <button type="submit" className="chat-send" disabled={busy || blocked || !input.trim()} aria-busy={busy}>Send</button>
           </form>
           <p className="chat-foot">
             AI answers can be imperfect; confirm details with Rohan.
