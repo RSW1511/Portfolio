@@ -1,24 +1,19 @@
-import Section from "../components/Section.jsx";
 import {leadership} from "../portfolio.js";
-import Icon from "../components/Icon.jsx";
 
-const ICONS = [["flag", "tile-orange"], ["trophy", "tile-yellow"], ["people", "tile-blue"], ["rocket", "tile-purple"], ["person", "tile-green"]];
-
+/** Two hackathons run, one won, as a plain ruled list inside the education section's rhythm. */
 export default function Leadership() {
   return (
-    <Section id="leadership" title="Leadership & hackathons">
-      <div className="grid grid-3">
-        {leadership.map((l, i) => {
-          const [icon, tile] = ICONS[i % ICONS.length];
-          return (
-            <article className="card" key={l.title}>
-              <span className={`app-icon ${tile}`} aria-hidden="true"><Icon name={icon} /></span>
-              <h3 style={{fontSize: 18, margin: "14px 0 6px"}}>{l.title}</h3>
-              <p style={{margin: 0, color: "var(--muted)", fontSize: 15}}>{l.detail}</p>
-            </article>
-          );
-        })}
+    <section id="leadership" className="section well" aria-labelledby="lead-title">
+      <div className="container split">
+        <div className="head">
+          <h2 id="lead-title">Two hackathons run, one won</h2>
+        </div>
+        <ul className="body lead-rows">
+          {leadership.map(l => (
+            <li key={l.title}><strong>{l.title}</strong><span>{l.detail}</span></li>
+          ))}
+        </ul>
       </div>
-    </Section>
+    </section>
   );
 }
