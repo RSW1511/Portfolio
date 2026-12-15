@@ -1,6 +1,7 @@
 import Section from "../components/Section.jsx";
 import {education, certifications} from "../portfolio.js";
 import Icon from "../components/Icon.jsx";
+import Disclosure from "../components/Disclosure.jsx";
 
 const CERT_TILES = ["tile-teal", "tile-orange", "tile-indigo", "tile-orange"];
 
@@ -18,11 +19,13 @@ export default function Education() {
                   <a href={e.url} target="_blank" rel="noreferrer" style={{textDecoration: "none"}}>{e.school}</a>
                 </p>
                 <p style={{margin: "0 0 4px", color: "var(--muted)", fontSize: 15}}>{e.period}, {e.location}</p>
-                <p style={{margin: "0 0 12px", color: "var(--muted)", fontSize: 15}}>{e.detail}</p>
+                {e.detail && <p style={{margin: "0 0 12px", color: "var(--muted)", fontSize: 15}}>{e.detail}</p>}
               </div>
             </div>
             {e.coursework.length > 0 && (
-              <div className="tags">{e.coursework.map(c => <span className="tag" key={c}>{c}</span>)}</div>
+              <Disclosure label="Coursework">
+                <div className="tags">{e.coursework.map(c => <span className="tag" key={c}>{c}</span>)}</div>
+              </Disclosure>
             )}
           </article>
         ))}
