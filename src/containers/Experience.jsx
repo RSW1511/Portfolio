@@ -1,5 +1,6 @@
 import Section from "../components/Section.jsx";
 import {experience} from "../portfolio.js";
+import Disclosure from "../components/Disclosure.jsx";
 import "./Experience.css";
 
 const TILES = ["tile-blue", "tile-orange", "tile-indigo", "tile-teal", "tile-pink"];
@@ -28,10 +29,14 @@ export default function Experience() {
                   </p>
                 </div>
               </header>
-              <ul className="job-points">
-                {job.highlights.map(h => <li key={h}>{h}</li>)}
-              </ul>
-              <div className="tags">{job.tags.map(t => <span className="tag" key={t}>{t}</span>)}</div>
+              <div className="job-more">
+                <Disclosure>
+                  <ul className="job-points">
+                    {job.highlights.map(h => <li key={h}>{h}</li>)}
+                  </ul>
+                  <div className="tags">{job.tags.map(t => <span className="tag" key={t}>{t}</span>)}</div>
+                </Disclosure>
+              </div>
             </article>
           </li>
         ))}
