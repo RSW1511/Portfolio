@@ -1,3 +1,8 @@
+/* Hallmark · polish pass on an existing design · shape: kept (single-page portfolio) · genre: editorial · theme: kept (iOS system look, by request) · job: hire
+ * hero: kept (wallpaper with frosted snapshot) · nav: kept (segmented control) · footer: kept · imagery: none · signature: kept, the frosted snapshot widget
+ * axes: kept · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E4 S3 R3 V3 · weakest: R, the glass and wallpaper glow stay because the owner asked for the iOS look; emoji, eyebrows, gradients and dots were cut */
+
 /*
  * iOS-inspired design system: system font, grouped backgrounds, white
  * rounded cards, hairline separators and system colours, with full
@@ -133,7 +138,7 @@ body {
 
 a { color: inherit; }
 
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; letter-spacing: -0.025em; font-weight: 700; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
 
 .container { width: min(var(--max), 100% - 40px); margin-inline: auto; }
 
@@ -230,7 +235,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; let
 .list-row-title { font-weight: 500; overflow-wrap: anywhere; }
 .list-row-sub { font-size: 14px; color: var(--muted); }
 .list-row-value { color: var(--muted); font-size: 15px; }
-.chevron { color: var(--gray); opacity: 0.6; font-size: 20px; font-weight: 500; line-height: 1; }
+.chevron { color: var(--gray); opacity: 0.6; display: inline-grid; place-items: center; }
 a.list-row:hover { background: var(--fill); }
 
 /* Visible by default; the hidden start state applies only once index.html's script adds .js. */

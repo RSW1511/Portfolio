@@ -64,7 +64,7 @@ export default function Hero({onOpenChat}) {
           </h1>
           <p className="hero-pitch hero-in" style={{"--d": 2}}>{profile.heroLine}</p>
           <div className="hero-ctas hero-in" style={{"--d": 3}}>
-            <a className="btn btn-white" href="#contact">Let's talk</a>
+            <a className="btn btn-white" href="#contact">Let’s talk</a>
             <button className="btn btn-glass" onClick={onOpenChat}>Ask my AI assistant</button>
             {profile.resumeLink && (
               <a className="btn btn-glass" href={profile.resumeLink} target="_blank" rel="noreferrer">Résumé</a>
