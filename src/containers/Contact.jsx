@@ -1,31 +1,24 @@
-import Section from "../components/Section.jsx";
 import {profile} from "../portfolio.js";
-import Icon from "../components/Icon.jsx";
 
 export default function Contact({onOpenChat}) {
-  const items = [
-    {label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: <Icon name="mail" size={16} />, tile: "tile-blue"},
-    {label: "LinkedIn", value: "rohan-waghode", href: profile.social.linkedin, icon: "in", tile: "tile-indigo"},
-    {label: "GitHub", value: "RSW1511", href: profile.social.github, icon: <Icon name="code" size={16} />, tile: "tile-gray"}
-  ];
   return (
-    <Section id="contact" alt title="Get in touch" intro={profile.availability}>
-      <div className="list-group" style={{maxWidth: 640}}>
-        {items.map(i => (
-          <a key={i.label} className="list-row" href={i.href} target="_blank" rel="noreferrer">
-            <span className={`app-icon sm ${i.tile}`} aria-hidden="true" >{i.icon}</span>
-            <div className="list-row-text">
-              <div className="list-row-title">{i.label}</div>
-              <div className="list-row-sub">{i.value}</div>
-            </div>
-            <span className="chevron" aria-hidden="true"><Icon name="chevron" size={18} /></span>
-          </a>
-        ))}
+    <section id="contact" className="section ink-band" aria-labelledby="contact-title">
+      <div className="container close">
+        <h2 id="contact-title">Hiring for analytics? Write to me.</h2>
+        <div className="close-body">
+          <p>{profile.availability}</p>
+          <a className="mail" href={`mailto:${profile.email}?subject=Opportunity%20for%20Rohan`}>{profile.email}</a>
+          <ul className="contact-rows">
+            <li><span className="label">LinkedIn</span><a href={profile.social.linkedin} target="_blank" rel="noreferrer">rohan-waghode</a></li>
+            <li><span className="label">GitHub</span><a href={profile.social.github} target="_blank" rel="noreferrer">RSW1511</a></li>
+            <li><span className="label">Based in</span><span>{profile.location}</span></li>
+          </ul>
+          <div className="actions">
+            <a className="btn btn-pour" href={`mailto:${profile.email}?subject=Opportunity%20for%20Rohan`}>Email Rohan</a>
+            <button type="button" className="btn btn-pressed" onClick={onOpenChat}>Ask the assistant</button>
+          </div>
+        </div>
       </div>
-      <div style={{marginTop: 24, display: "flex", gap: 12, flexWrap: "wrap"}}>
-        <a className="btn btn-filled" href={`mailto:${profile.email}?subject=Opportunity%20for%20Rohan`}>Email me</a>
-        <button className="btn btn-ghost" onClick={onOpenChat}>Ask my AI assistant first</button>
-      </div>
-    </Section>
+    </section>
   );
 }
