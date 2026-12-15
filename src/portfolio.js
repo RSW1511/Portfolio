@@ -206,6 +206,7 @@ export const publications = [
 export const projects = [
   {
     name: "Federal Bid Pricing & Staffing Scenario Engine",
+    figure: {value: "~87%", label: "of bid price set by wage rules"},
     category: "Pricing Analytics",
     featured: true,
     problem: "Bid pricing lived in many versions of Excel files, and labor costs were hard to defend in a compliance review.",
@@ -216,7 +217,8 @@ export const projects = [
     note: "Client work: code and data are confidential."
   },
   {
-    name: "C3 – Code Commit Collab",
+    name: "C3: Code Commit Collab",
+    figure: {value: "2M+", label: "lines of code analyzed"},
     category: "GenAI · Published (IEEE)",
     featured: true,
     problem: "Teams lose time finding code, writing documentation and commit messages, and keeping a shared codebase valid.",
@@ -240,6 +242,7 @@ export const projects = [
   },
   {
     name: "Clozyt: Swipe-Based Fashion Recommender",
+    figure: {value: "8+", label: "fashion brands"},
     category: "Recommendation Systems · E-commerce",
     featured: true,
     problem: "Shoppers face catalogs from many brands with no fast way to discover items that match their taste.",
@@ -260,6 +263,7 @@ export const projects = [
   },
   {
     name: "PackOpt Supply Chain Optimization Challenge",
+    figure: {value: "10", label: "datasets"},
     category: "Operations Analytics",
     featured: false,
     problem: "Choose box sizes across 10 datasets to minimise packaging cost under demand and constraint rules.",
@@ -316,6 +320,7 @@ export const projects = [
   },
   {
     name: "Violence & Incident Detection",
+    figure: {value: "16+", label: "incident types"},
     category: "Computer Vision · Safety",
     featured: false,
     problem: "Security teams cannot watch every camera feed for fights, fires or crashes.",

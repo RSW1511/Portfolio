@@ -1,99 +1,84 @@
-import {useEffect, useState} from "react";
-import {profile} from "../portfolio.js";
+import {useState} from "react";
+import {profile, projects} from "../portfolio.js";
 import Icon from "../components/Icon.jsx";
 import "./Hero.css";
 
-/** Types each role out, holds it, erases it, then moves to the next. */
-function useTypedRoles(roles, {type = 55, erase = 30, hold = 1800} = {}) {
-  const [index, setIndex] = useState(0);
-  const [text, setText] = useState(() =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? roles[0] : ""
+const field = p => p.category.split(" · ").join(", ");
+
+/** One row of the work index: the name and field, opening to the case notes and links. */
+function IndexRow({p, lead}) {
+  return (
+    <li className={`ix-row${lead ? " ix-lead" : ""}`}>
+      <details className="ix">
+        <summary>
+          <span className="ix-name">{p.name}</span>
+          <span className="ix-field">{field(p)}</span>
+          <span className="ix-fig">
+            {p.figure && <><b className="figure">{p.figure.value}</b> <span>{p.figure.label}</span></>}
+          </span>
+          <span className="ix-open" aria-hidden="true"><Icon name="chevron" size={18} /></span>
+        </summary>
+        <div className="ix-body">
+          <dl className="ix-case">
+            <dt>Problem</dt><dd>{p.problem}</dd>
+            <dt>Approach</dt><dd>{p.approach}</dd>
+            <dt>Impact</dt><dd>{p.impact}</dd>
+          </dl>
+          <div className="ix-foot">
+            <ul className="stack" aria-label="Built with">{p.stack.map(s => <li key={s}>{s}</li>)}</ul>
+            <div className="ix-links">
+              {lead && <a href="#case">Read the case</a>}
+              {p.links.map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label}</a>)}
+              {p.note && <span className="label">{p.note}</span>}
+            </div>
+          </div>
+        </div>
+      </details>
+        {p.links.length > 0 && (
+          <p className="ix-quick">
+            {p.links.map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label}</a>)}
+          </p>
+        )}
+    </li>
   );
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const t = setInterval(() => setIndex(i => {
-        const next = (i + 1) % roles.length;
-        setText(roles[next]);
-        return next;
-      }), 3000);
-      return () => clearInterval(t);
-    }
-    const full = roles[index];
-    let delay = deleting ? erase : type;
-    if (!deleting && text === full) delay = hold;
-    const t = setTimeout(() => {
-      if (!deleting && text === full) setDeleting(true);
-      else if (deleting && text === "") {
-        setDeleting(false);
-        setIndex(i => (i + 1) % roles.length);
-      } else {
-        setText(full.slice(0, text.length + (deleting ? -1 : 1)));
-      }
-    }, delay);
-    return () => clearTimeout(t);
-  }, [text, deleting, index, roles, type, erase, hold]);
-
-  return text;
 }
 
 export default function Hero({onOpenChat}) {
-  const role = useTypedRoles(profile.roles);
+  const [showAll, setShowAll] = useState(false);
+  const featured = projects.filter(p => p.featured);
+  const list = showAll ? projects : featured;
 
   return (
     <section id="top" className="hero">
-      <div className="hero-bg" aria-hidden="true">
-        <span className="blob blob-a" />
-        <span className="blob blob-b" />
-        <span className="blob blob-c" />
-        <span className="blob blob-d" />
-        <span className="hero-grain" />
-      </div>
-
-      <div className="container hero-inner">
-        <div className="hero-copy">
-          <h1 className="hero-in" style={{"--d": 1}}>
-            {profile.shortName}
-            <span className="hero-role">
-              <span className="sr-only">{profile.roles.join(", ")}</span>
-              <span aria-hidden="true">{role}<span className="caret" /></span>
-            </span>
-          </h1>
-          <p className="hero-pitch hero-in" style={{"--d": 2}}>{profile.heroLine}</p>
-          <div className="hero-ctas hero-in" style={{"--d": 3}}>
-            <a className="btn btn-white" href="#contact">Let’s talk</a>
-            <button className="btn btn-glass" onClick={onOpenChat}>Ask my AI assistant</button>
-            {profile.resumeLink && (
-              <a className="btn btn-glass" href={profile.resumeLink} target="_blank" rel="noreferrer">Résumé</a>
-            )}
+      <div className="container">
+        <div className="opening">
+          <h1>Every number traced to its source.</h1>
+          <div className="opening-side">
+            <p className="lead">{profile.shortName}: pricing models, dashboards and GenAI tools. ASU, class of 2026.</p>
+            <div className="actions">
+              <a className="btn btn-pour" href={`mailto:${profile.email}?subject=Opportunity%20for%20Rohan`}>Email Rohan</a>
+              <button type="button" className="btn btn-pressed" onClick={onOpenChat}>Ask the assistant</button>
+              {profile.resumeLink && (
+                <a className="btn btn-pressed" href={profile.resumeLink} target="_blank" rel="noreferrer">Résumé</a>
+              )}
+            </div>
           </div>
         </div>
 
-        <aside className="hero-card hero-in" style={{"--d": 2}} aria-label="Snapshot">
-          <div className="widget-head">
-            <span className="widget-avatar" aria-hidden="true">RW</span>
-            <div>
-              <strong>{profile.shortName}</strong>
-              <span>Snapshot</span>
+        <div id="projects" className="work">
+          <div className="work-bar">
+            <h2 className="work-title">The work</h2>
+            <div className="filter" role="group" aria-label="Show projects">
+              <button type="button" aria-pressed={!showAll} onClick={() => setShowAll(false)}>Featured {featured.length}</button>
+              <button type="button" aria-pressed={showAll} onClick={() => setShowAll(true)}>All {projects.length}</button>
             </div>
           </div>
-          {[
-            ["briefcase", "tile-blue", "Now", "Pricing & Cost Analytics Consultant"],
-            ["cap", "tile-orange", "Studying", "MS Business Analytics, ASU"],
-            ["doc", "tile-pink", "Published", "IEEE, JECRA"]
-          ].map(([icon, tile, k, v], i) => (
-            <div className="hero-card-row" key={k} style={{"--r": i}}>
-              <span className={`app-icon sm ${tile}`} aria-hidden="true"><Icon name={icon} size={16} /></span>
-              <div>
-                <span>{k}</span>
-                <strong>{v}</strong>
-              </div>
-            </div>
-          ))}
-        </aside>
+          <ol className="ix-list">
+            {list.map((p, i) => <IndexRow key={p.name} p={p} lead={i === 0} />)}
+          </ol>
+          <p className="work-more"><a href={profile.social.github} target="_blank" rel="noreferrer">More on GitHub</a></p>
+        </div>
       </div>
-
     </section>
   );
 }
