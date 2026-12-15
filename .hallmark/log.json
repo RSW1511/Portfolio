@@ -1,0 +1,32 @@
+[
+ {
+  "shape": "Narrative Workflow",
+  "theme": "formwork",
+  "axes": "mid/display-condensed/warm",
+  "hero": "index",
+  "nav": "slab",
+  "footer": "colophon block",
+  "imagery": "none",
+  "photos": [],
+  "entry": "redesign",
+  "mode": "redesign",
+  "depth": "full",
+  "fingerprint": "index-hero/case-plate/stages/paper-rows/kits/ledger/ink-close",
+  "sections": [
+   "hero index",
+   "case plate",
+   "path stages",
+   "papers",
+   "kits",
+   "degrees and ledger",
+   "hackathon rows",
+   "ink-band close"
+  ],
+  "signature": "the ~87% figure cast as a plate beside the opened case",
+  "waived": [
+   "49b"
+  ],
+  "prompt": "redesign the personal portfolio of a business analytics graduate, job: hire",
+  "date": "2026-12-15"
+ }
+]
