@@ -1,6 +1,7 @@
 import {useEffect, useLayoutEffect, useRef, useState} from "react";
 import {profile} from "../portfolio.js";
 import {useScrollSpy} from "../hooks.js";
+import Icon from "./Icon.jsx";
 import "./Header.css";
 
 const NAV = [
@@ -18,7 +19,7 @@ function ThemeSwitch({theme, onToggle}) {
   const on = theme === "dark";
   return (
     <button className={`ios-switch${on ? " on" : ""}`} role="switch" aria-checked={on} aria-label="Dark mode" onClick={onToggle}>
-      <span className="ios-switch-knob" aria-hidden="true">{on ? "☾" : "☀"}</span>
+      <span className="ios-switch-knob" aria-hidden="true"><Icon name={on ? "moon" : "sun"} size={15} /></span>
     </button>
   );
 }
@@ -66,7 +67,7 @@ export default function Header({theme, onToggleTheme}) {
               onClick={() => setOpen(false)}
             >
               <span>{label}</span>
-              <span className="chevron nav-chevron" aria-hidden="true">›</span>
+              <span className="chevron nav-chevron" aria-hidden="true"><Icon name="chevron" size={16} /></span>
             </a>
           ))}
         </nav>

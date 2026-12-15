@@ -18,7 +18,7 @@ export default function Contact({onOpenChat}) {
               <div className="list-row-title">{i.label}</div>
               <div className="list-row-sub">{i.value}</div>
             </div>
-            <span className="chevron" aria-hidden="true">›</span>
+            <span className="chevron" aria-hidden="true"><Icon name="chevron" size={18} /></span>
           </a>
         ))}
       </div>
