@@ -20,7 +20,7 @@ export const profile = {
     "I turn scattered data into decisions leaders trust. MS Business Analytics candidate at ASU's W. P. Carey School of Business (GPA 3.96) with an engineering background in data science, I build BI dashboards, pricing models and GenAI tools that cut manual work and sharpen strategy.",
   // The hero's one sentence; `pitch` stays the fuller summary the chat assistant reads.
   heroLine:
-    "I build BI dashboards, pricing models and GenAI tools that turn scattered data into decisions leaders trust.",
+    "I turn scattered data into dashboards, pricing models and GenAI tools.",
   availability:
     "Graduating December 2026 and open to full-time roles in business analytics, BI, pricing analytics and AI product.",
   resumeLink: "",
@@ -32,30 +32,28 @@ export const profile = {
 };
 
 export const impactMetrics = [
-  {value: "3.96", label: "GPA, MS Business Analytics at ASU"},
-  {value: "50+", label: "Source systems unified in one BI view"},
-  {value: "30–40%", label: "Manual reporting effort removed"},
-  {value: "~87%", label: "Of federal bid price traced to wage rules"},
-  {value: "2M+", label: "Lines of code analysed in IEEE project"},
-  {value: "+15%", label: "Engagement lift from analytics recommendations"}
+  {value: "3.96", label: "GPA at ASU"},
+  {value: "50+", label: "Sources in one view"},
+  {value: "30–40%", label: "Less manual reporting"},
+  {value: "~87%", label: "Bid price set by wage rules"}
 ];
 
 export const valueProps = [
   {
     title: "Business Intelligence",
-    body: "Requirements gathering with leadership, KPI design, and Tableau / Power BI dashboards that replace spreadsheet reporting."
+    body: "KPIs and dashboards that replace spreadsheets."
   },
   {
     title: "Pricing & Cost Analytics",
-    body: "Scenario engines and cost models that trace every number to its source, so pricing decisions are defensible."
+    body: "Cost models traced to source documents."
   },
   {
     title: "Applied GenAI",
-    body: "LLM, retrieval and LangChain solutions scoped to a business problem, with usage analytics to prove they work."
+    body: "LLM tools scoped to business problems."
   },
   {
     title: "Process & Operations",
-    body: "Lean Six Sigma thinking, root cause analysis and automation that removes manual effort and reconciliation errors."
+    body: "Lean Six Sigma and automation."
   }
 ];
 
@@ -162,11 +160,11 @@ export const education = [
     url: "https://wpcarey.asu.edu/masters-programs/business-analytics"
   },
   {
-    school: "University of Mumbai (A. P. Shah Institute of Technology)",
+    school: "University of Mumbai (APSIT)",
     degree: "B.E. Computer Science & Engineering (Data Science), Honors in AI & ML",
     period: "May 2025",
     location: "Thane, India",
-    detail: "Honors specialization in Artificial Intelligence & Machine Learning",
+    detail: "",
     coursework: [],
     url: "https://www.apsit.edu.in/"
   }
@@ -350,17 +348,17 @@ export const projects = [
 
 export const leadership = [
   {title: "2x Hackathon Organizer", detail: "Organized two student hackathons."},
-  {title: "Hackathon Winner", detail: "Document Forgery Detection, combining ML and blockchain to validate document provenance."},
-  {title: "Team Lead, IEEE-published project", detail: "Led the C3 project team from idea to publication at IEEE ICCSAI 2025."},
-  {title: "sunhacks 9.0 Participant", detail: "Built the CoolRoute iOS app at ASU's largest student-run hackathon (Nov 2026)."},
-  {title: "Mentor & Trainer", detail: "Mentored campus startup teams and trained student and industry teams with user guides."}
+  {title: "Hackathon Winner", detail: "Document forgery detection with ML and blockchain."},
+  {title: "Team Lead, IEEE-published project", detail: "Led C3 from idea to IEEE ICCSAI 2025."},
+  {title: "sunhacks 9.0 Participant", detail: "Built the CoolRoute iOS app, Nov 2026."},
+  {title: "Mentor & Trainer", detail: "Mentored campus startups and trained teams."}
 ];
 
 export const certifications = [
-  {name: "Lean Six Sigma Green Belt", issuer: "W. P. Carey School of Business, ASU", year: "2026"},
-  {name: "AWS Academy Graduate: Machine Learning Foundations", issuer: "Amazon Web Services", year: "2023"},
+  {name: "Lean Six Sigma Green Belt", issuer: "W. P. Carey, ASU", year: "2026"},
+  {name: "AWS Academy Graduate: Machine Learning Foundations", issuer: "AWS", year: "2023"},
   {name: "Own Generative AI Model", issuer: "NxtWave", year: "2023"},
-  {name: "AWS Academy Graduate: Data Analytics", issuer: "Amazon Web Services", year: "2022"}
+  {name: "AWS Academy Graduate: Data Analytics", issuer: "AWS", year: "2022"}
 ];
 
 export const chatConfig = {
