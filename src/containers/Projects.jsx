@@ -1,6 +1,7 @@
 import {useState} from "react";
 import Section from "../components/Section.jsx";
 import {projects, profile} from "../portfolio.js";
+import Disclosure from "../components/Disclosure.jsx";
 import "./Projects.css";
 
 const TILES = ["tile-blue", "tile-pink", "tile-purple", "tile-orange", "tile-green", "tile-teal", "tile-indigo", "tile-red"];
@@ -16,12 +17,14 @@ function ProjectCard({p, index}) {
           <p className="project-category">{p.category.split(" · ").join(", ")}</p>
         </div>
       </header>
-      <dl className="case">
-        <dt>Problem</dt><dd>{p.problem}</dd>
-        <dt>Approach</dt><dd>{p.approach}</dd>
-        <dt>Impact</dt><dd>{p.impact}</dd>
-      </dl>
-      <div className="tags">{p.stack.map(s => <span className="tag" key={s}>{s}</span>)}</div>
+      <Disclosure label="Problem, approach, impact">
+        <dl className="case">
+          <dt>Problem</dt><dd>{p.problem}</dd>
+          <dt>Approach</dt><dd>{p.approach}</dd>
+          <dt>Impact</dt><dd>{p.impact}</dd>
+        </dl>
+        <div className="tags" style={{marginTop: 14}}>{p.stack.map(s => <span className="tag" key={s}>{s}</span>)}</div>
+      </Disclosure>
       <div className="project-links">
         {p.links.map(l => (
           <a key={l.url} className="link-arrow" href={l.url} target="_blank" rel="noreferrer">{l.label}</a>
@@ -41,14 +44,13 @@ export default function Projects() {
       id="projects"
       alt
       title="Selected projects"
-      intro="Each project is framed the way a business reads it: the problem, what I did, and what changed."
     >
       <div className="segmented" role="tablist" aria-label="Project filter">
         <span className="segmented-thumb" style={{transform: `translateX(${showAll ? 100 : 0}%)`}} aria-hidden="true" />
         <button role="tab" aria-selected={!showAll} onClick={() => setShowAll(false)}>Featured ({featuredCount})</button>
         <button role="tab" aria-selected={showAll} onClick={() => setShowAll(true)}>All ({projects.length})</button>
       </div>
-      <div className="grid grid-2" key={showAll ? "all" : "featured"}>
+      <div className="grid grid-2 project-grid" key={showAll ? "all" : "featured"}>
         {list.map((p, i) => <ProjectCard p={p} index={i} key={p.name} />)}
       </div>
       <div className="projects-more">

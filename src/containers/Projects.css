@@ -25,3 +25,4 @@
   transition: transform 0.45s var(--ease-spring);
 }
 @media (max-width: 520px) { .case { grid-template-columns: 1fr; gap: 2px; } .case dd { margin-bottom: 8px; } .segmented { width: 100%; } }
+.project-grid { align-items: start; }
