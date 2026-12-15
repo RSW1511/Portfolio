@@ -12,8 +12,8 @@ function ProjectCard({p, index}) {
       <header className="project-head">
         <span className={`app-icon ${TILES[index % TILES.length]}`} aria-hidden="true">{letter}</span>
         <div style={{minWidth: 0}}>
-          <span className="eyebrow">{p.category}</span>
           <h3>{p.name}</h3>
+          <p className="project-category">{p.category.split(" · ").join(", ")}</p>
         </div>
       </header>
       <dl className="case">
@@ -24,7 +24,7 @@ function ProjectCard({p, index}) {
       <div className="tags">{p.stack.map(s => <span className="tag" key={s}>{s}</span>)}</div>
       <div className="project-links">
         {p.links.map(l => (
-          <a key={l.url} className="link-arrow" href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>
+          <a key={l.url} className="link-arrow" href={l.url} target="_blank" rel="noreferrer">{l.label}</a>
         ))}
         {p.note && <span className="project-note">{p.note}</span>}
       </div>
@@ -40,7 +40,6 @@ export default function Projects() {
     <Section
       id="projects"
       alt
-      eyebrow="Case studies"
       title="Selected projects"
       intro="Each project is framed the way a business reads it: the problem, what I did, and what changed."
     >
@@ -53,7 +52,7 @@ export default function Projects() {
         {list.map((p, i) => <ProjectCard p={p} index={i} key={p.name} />)}
       </div>
       <div className="projects-more">
-        <a className="btn btn-ghost" href={profile.social.github} target="_blank" rel="noreferrer">More on GitHub ↗</a>
+        <a className="btn btn-ghost" href={profile.social.github} target="_blank" rel="noreferrer">More on GitHub</a>
       </div>
     </Section>
   );

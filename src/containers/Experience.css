@@ -4,7 +4,7 @@
 .job-head h3 { font-size: 21px; }
 .job-company { margin: 3px 0 0; font-weight: 500; }
 .job-company span { font-weight: 400; color: var(--muted); }
-.job-meta { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.job-meta { margin: 4px 0 0; font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0 14px; }
 .job-points { margin: 0 0 16px; padding-left: 20px; }
 .job-points li { margin-bottom: 6px; }
 .job-points li::marker { color: var(--gray); }

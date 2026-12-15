@@ -10,7 +10,7 @@ const initials = name =>
 
 export default function Experience() {
   return (
-    <Section id="experience" eyebrow="Track record" title="Professional experience">
+    <Section id="experience" title="Professional experience">
       <ol className="timeline">
         {experience.map((job, i) => (
           <li className="timeline-item" key={job.role + job.company}>
@@ -21,10 +21,10 @@ export default function Experience() {
                   <h3>{job.role}</h3>
                   <p className="job-company">
                     {job.company}
-                    {job.companyNote && <span> · {job.companyNote}</span>}
+                    {job.companyNote && <span>, {job.companyNote}</span>}
                   </p>
                   <p className="job-meta">
-                    {[job.period, job.location, job.type].filter(Boolean).join(" · ")}
+                    {[job.period, job.location, job.type].filter(Boolean).map(m => <span key={m}>{m}</span>)}
                   </p>
                 </div>
               </header>

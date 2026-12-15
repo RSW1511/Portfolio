@@ -1,6 +1,6 @@
 .project { display: flex; flex-direction: column; gap: 14px; }
 .project-head { display: flex; gap: 14px; align-items: flex-start; }
-.project-head .eyebrow { margin-bottom: 2px; font-size: 12px; }
+.project-category { margin: 3px 0 0; font-size: 15px; color: var(--muted); }
 .project h3 { font-size: 20px; }
 .case { margin: 0; display: grid; grid-template-columns: 84px 1fr; gap: 8px 14px; font-size: 15px; }
 .case dt { font-weight: 600; color: var(--muted); font-size: 13px; padding-top: 1px; }
