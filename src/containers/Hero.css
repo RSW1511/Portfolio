@@ -41,9 +41,6 @@
 
 .hero-pitch { font-size: 19px; line-height: 1.5; color: color-mix(in srgb, var(--hero-ink) 84%, transparent); max-width: 600px; margin: 22px 0 30px; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn-arrow { display: inline-block; transition: transform 0.3s var(--ease-out); }
-.btn:hover .btn-arrow { transform: translateX(4px); }
-.hero-meta { font-size: 15px; color: color-mix(in srgb, var(--hero-ink) 76%, transparent); margin-top: 22px; }
 
 /* ---------- Frosted widget ---------- */
 .hero-card {

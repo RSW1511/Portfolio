@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import {profile, skillGroups} from "../portfolio.js";
+import Icon from "../components/Icon.jsx";
 import "./Hero.css";
 
 /** Types each role out, holds it, erases it, then moves to the next. */
@@ -54,9 +55,6 @@ export default function Hero({onOpenChat}) {
 
       <div className="container hero-inner">
         <div className="hero-copy">
-          <span className="eyebrow hero-in" style={{"--d": 0}}>
-            <span className="status-dot" aria-hidden="true" /> {profile.headline}
-          </span>
           <h1 className="hero-in" style={{"--d": 1}}>
             {profile.shortName}
             <span className="hero-role">
@@ -64,15 +62,14 @@ export default function Hero({onOpenChat}) {
               <span aria-hidden="true">{role}<span className="caret" /></span>
             </span>
           </h1>
-          <p className="hero-pitch hero-in" style={{"--d": 2}}>{profile.pitch}</p>
+          <p className="hero-pitch hero-in" style={{"--d": 2}}>{profile.heroLine}</p>
           <div className="hero-ctas hero-in" style={{"--d": 3}}>
-            <a className="btn btn-white" href="#contact">Let's talk <span className="btn-arrow" aria-hidden="true">→</span></a>
+            <a className="btn btn-white" href="#contact">Let's talk</a>
             <button className="btn btn-glass" onClick={onOpenChat}>Ask my AI assistant</button>
             {profile.resumeLink && (
               <a className="btn btn-glass" href={profile.resumeLink} target="_blank" rel="noreferrer">Résumé</a>
             )}
           </div>
-          <p className="hero-meta hero-in" style={{"--d": 4}}>📍 {profile.location} · {profile.availability}</p>
         </div>
 
         <aside className="hero-card hero-in" style={{"--d": 2}} aria-label="Snapshot">
@@ -84,13 +81,13 @@ export default function Hero({onOpenChat}) {
             </div>
           </div>
           {[
-            ["💼", "tile-blue", "Now", "Pricing & Cost Analytics Consultant"],
-            ["🎓", "tile-orange", "Studying", "MS Business Analytics, ASU W. P. Carey"],
-            ["📄", "tile-pink", "Published", "IEEE ICCSAI 2025 · JECRA 2025"],
-            ["🧰", "tile-green", "Toolkit", "SQL · Power BI · Tableau · Python · LangChain · AWS"]
+            ["briefcase", "tile-blue", "Now", "Pricing & Cost Analytics Consultant"],
+            ["cap", "tile-orange", "Studying in Tempe, AZ", "MS Business Analytics, ASU, graduating Dec 2026"],
+            ["doc", "tile-pink", "Published", "IEEE ICCSAI 2025 and JECRA 2025"],
+            ["wrench", "tile-green", "Toolkit", "SQL, Power BI, Tableau, Python, LangChain, AWS"]
           ].map(([icon, tile, k, v], i) => (
             <div className="hero-card-row" key={k} style={{"--r": i}}>
-              <span className={`app-icon sm ${tile}`} aria-hidden="true">{icon}</span>
+              <span className={`app-icon sm ${tile}`} aria-hidden="true"><Icon name={icon} size={16} /></span>
               <div>
                 <span>{k}</span>
                 <strong>{v}</strong>

@@ -18,6 +18,9 @@ export const profile = {
   location: "Tempe, Arizona, USA",
   pitch:
     "I turn scattered data into decisions leaders trust. MS Business Analytics candidate at ASU's W. P. Carey School of Business (GPA 3.96) with an engineering background in data science, I build BI dashboards, pricing models and GenAI tools that cut manual work and sharpen strategy.",
+  // The hero's one sentence; `pitch` stays the fuller summary the chat assistant reads.
+  heroLine:
+    "I build BI dashboards, pricing models and GenAI tools that turn scattered data into decisions leaders trust.",
   availability:
     "Graduating December 2026 and open to full-time roles in business analytics, BI, pricing analytics and AI product.",
   resumeLink: "",
