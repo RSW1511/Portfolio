@@ -1,11 +1,15 @@
-.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.job-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 10px; }
-.job-title { min-width: 0; }
-.job-head h3 { font-size: 21px; }
-.job-company { margin: 3px 0 0; font-weight: 500; }
-.job-company span { font-weight: 400; color: var(--muted); }
-.job-meta { margin: 4px 0 0; font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0 14px; }
-.job-points { margin: 0 0 16px; padding-left: 20px; }
-.job-points li { margin-bottom: 6px; }
-.job-points li::marker { color: var(--gray); }
-@media (min-width: 761px) { .job-more { margin-left: 68px; } }
+/* Hallmark · stamp and critique: see src/styles/global.css */
+.stages { list-style: none; margin: 0; padding: 0; }
+.stage { counter-increment: stage -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); column-gap: var(--gap-columns); row-gap: var(--space-md); padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-ink); }
+.stage:first-child { border-top: var(--rule-bar) solid var(--color-ink); }
+.stage h3 { font-size: var(--text-title); line-height: 1.12; }
+.stage h3::before { content: counter(stage) ". "; }
+.stage-main { display: grid; gap: var(--space-xs); justify-items: start; min-width: 0; }
+.stage-co { font-weight: 500; color: var(--color-ink-2); }
+.stage-fig { display: grid; gap: var(--space-2xs); align-content: start; justify-items: end; text-align: right; font-size: var(--text-sm); color: var(--color-muted); }
+.stage-fig .figure { font-size: var(--text-display-s); }
+.also { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); font-size: var(--text-sm); max-width: 72ch; }
+@media (max-width: 40rem) {
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .stage-fig { justify-items: start; text-align: left; grid-row: 2; }
+}
