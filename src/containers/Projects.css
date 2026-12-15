@@ -4,7 +4,7 @@
 .case-text h2 { max-width: 14ch; }
 .case-text .disclosure-body p { max-width: 60ch; }
 .plate { grid-column: 7 / -1; margin: 0; padding: var(--space-xl); background: var(--color-plate); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); display: grid; gap: var(--space-md); align-content: center; }
-.plate-fig { font-size: clamp(6rem, 15vw, 14rem); line-height: 0.85; letter-spacing: -0.01em; }
+.plate-fig { font-size: clamp(5rem, 12vw, 11rem); line-height: 1; letter-spacing: 0; }
 .plate figcaption { font-size: var(--text-lead); line-height: 1.4; color: var(--color-ink); max-width: 28ch; }
 @media (max-width: 60rem) {
   .case-text, .plate { grid-column: 1 / -1; }

@@ -1,5 +1,6 @@
 import {projects} from "../portfolio.js";
 import Disclosure from "../components/Disclosure.jsx";
+import SplitFlap from "../components/SplitFlap.jsx";
 import "./Projects.css";
 
 /** The one project opened as a case: the problem in prose, its figure cast as a plate. */
@@ -19,7 +20,7 @@ export default function Projects() {
           {p.note && <p className="label">{p.note}</p>}
         </div>
         <figure className="plate">
-          <p className="figure plate-fig">{p.figure.value}</p>
+          <p className="figure plate-fig"><SplitFlap text={p.figure.value} /></p>
           <figcaption>of the bid is fixed by wage and fringe rules, shown by tracing 42 hourly positions to their source documents.</figcaption>
         </figure>
       </div>
