@@ -2,8 +2,8 @@
 .chat-fab {
   position: fixed; right: 24px; bottom: 24px; z-index: 60;
   display: flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 999px; border: 0;
-  background: var(--accent); color: #fff; font: 600 16px var(--font-body); letter-spacing: -0.01em; cursor: pointer;
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 40%, transparent);
+  background: var(--accent-fill); color: var(--on-accent); font: 600 16px var(--font-body); letter-spacing: -0.01em; cursor: pointer;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--accent-fill) 40%, transparent);
   animation: fab-in 0.7s var(--ease-spring) 1.4s backwards;
   transition: transform 0.35s var(--ease-spring);
 }
@@ -13,10 +13,10 @@
 @keyframes fab-in { from { opacity: 0; transform: translateY(24px) scale(0.9); } }
 
 .chat-panel {
-  position: fixed; right: 24px; bottom: 24px; z-index: 60; width: min(400px, calc(100vw - 32px));
+  position: fixed; right: 24px; bottom: 24px; z-index: 60; width: min(400px, calc(100% - 32px));
   height: min(620px, calc(100vh - 48px)); display: flex; flex-direction: column;
   background: var(--surface); border-radius: 26px; overflow: hidden;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28), 0 0 0 0.5px var(--line);
+  box-shadow: var(--shadow-panel), 0 0 0 0.5px var(--line);
   animation: panel-in 0.5s var(--ease-spring); transform-origin: bottom right;
 }
 @keyframes panel-in { from { opacity: 0; transform: translateY(24px) scale(0.92); } }
@@ -29,7 +29,7 @@
 .chat-head-id { display: grid; justify-items: center; text-align: center; gap: 2px; }
 .chat-avatar {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; margin-bottom: 4px;
-  background: linear-gradient(150deg, #5ac8fa, var(--blue) 55%, var(--indigo)); color: #fff; font-weight: 700; font-size: 15px;
+  background: var(--accent-fill); color: var(--on-accent); font-weight: 700; font-size: 15px;
 }
 .chat-head-id strong { font-size: 14px; font-weight: 600; }
 .chat-head-id span { font-size: 11.5px; color: var(--muted); }
@@ -45,9 +45,8 @@
   max-width: 80%; padding: 8px 14px; border-radius: 19px; font-size: 16px; line-height: 1.38;
   white-space: pre-wrap; word-wrap: break-word; animation: bubble-in 0.4s var(--ease-spring) backwards;
 }
-.chat-msg.assistant { background: #e9e9eb; color: #000; align-self: flex-start; border-bottom-left-radius: 6px; }
-[data-theme="dark"] .chat-msg.assistant { background: #26252a; color: #fff; }
-.chat-msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
+.chat-msg.assistant { background: var(--bubble-in); color: var(--ink); align-self: flex-start; border-bottom-left-radius: 6px; }
+.chat-msg.user { background: var(--accent-fill); color: var(--on-accent); align-self: flex-end; border-bottom-right-radius: 6px; }
 .chat-msg.user + .chat-msg.assistant, .chat-msg.assistant + .chat-msg.user { margin-top: 8px; }
 .chat-msg a { color: inherit; text-decoration: underline; }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(10px) scale(0.9); } }
@@ -72,7 +71,7 @@
 .chat-form input:focus { box-shadow: inset 0 0 0 1px var(--accent); }
 .chat-send {
   width: 32px; height: 32px; flex: none; border-radius: 50%; border: 0; cursor: pointer;
-  background: var(--accent); color: #fff; font-size: 18px; font-weight: 700; line-height: 1;
+  background: var(--accent-fill); color: var(--on-accent); font-size: 18px; font-weight: 700; line-height: 1;
   transition: transform 0.3s var(--ease-spring), opacity 0.2s ease;
 }
 .chat-send:active { transform: scale(0.88); }
@@ -80,7 +79,7 @@
 .chat-foot { margin: 0; padding: 0 16px 12px; font-size: 11.5px; color: var(--muted); text-align: center; }
 
 .typing { display: inline-flex; gap: 4px; padding: 4px 0; }
-.typing i { width: 8px; height: 8px; border-radius: 50%; background: #8e8e93; animation: blink 1.2s infinite; }
+.typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--gray); animation: blink 1.2s infinite; }
 .typing i:nth-child(2) { animation-delay: 0.2s; }
 .typing i:nth-child(3) { animation-delay: 0.4s; }
 @keyframes blink { 0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); } 40% { opacity: 1; transform: none; } }
