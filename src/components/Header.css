@@ -1,85 +1,28 @@
 /* Hallmark · stamp and critique: see src/styles/global.css */
-.site-header {
-  position: sticky; top: 0; z-index: 50;
-  background: var(--bar);
-  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-  box-shadow: 0 0.5px 0 transparent;
-  transition: box-shadow 0.25s ease;
+.slab { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-slab); color: var(--color-slab-ink); }
+.slab-inner { display: flex; align-items: center; gap: var(--space-xl); min-height: var(--nav-height); }
+.wordmark { font: 700 var(--text-lg)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; color: var(--color-slab-ink); text-decoration: none; white-space: nowrap; }
+.wordmark:focus-visible, .slab a:focus-visible, .slab-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.slab-nav { display: flex; gap: var(--space-lg); margin-left: auto; }
+.slab-nav a, .slab-mail { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: 500; color: var(--color-slab-ink); text-decoration: none; white-space: nowrap; }
+.slab-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--space-xs); height: var(--rule-bar); background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-short) var(--ease-out); }
+.slab-nav a:hover::after { transform: scaleX(0.4); }
+.slab-nav a[aria-current="true"]::after { transform: scaleX(1); }
+.slab-mail { text-decoration: underline; text-decoration-color: var(--color-slab-ink); text-underline-offset: 0.2em; }
+.slab-mail:hover { text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.slab-actions { display: flex; align-items: center; gap: var(--space-md); padding-left: var(--space-lg); border-left: var(--rule-hair) solid color-mix(in oklch, var(--color-slab-ink) 30%, transparent); }
+.slab-btn { min-height: 44px; min-width: 64px; padding: 0 var(--space-sm); border: 2px solid var(--color-slab-ink); border-radius: 0; background: transparent; color: var(--color-slab-ink); font: 700 var(--text-sm)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.slab-btn:hover { background: var(--color-slab-ink); color: var(--color-slab); }
+.slab-btn:active { transform: translateY(1px); }
+.slab-btn[aria-pressed="true"] { background: var(--color-slab-ink); color: var(--color-slab); }
+.menu-btn { display: none; }
+@media (max-width: 60rem) {
+  .slab-inner { gap: var(--space-md); }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .slab-actions { margin-left: auto; padding-left: 0; border-left: 0; }
+  .slab-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; margin: 0; padding: var(--space-xs) var(--gutter) var(--space-md); background: var(--color-slab); border-top: var(--rule-hair) solid color-mix(in oklch, var(--color-slab-ink) 30%, transparent); }
+  .slab-nav.open { display: flex; }
+  .slab-nav a { min-height: 48px; font-size: var(--text-md); border-bottom: var(--rule-hair) solid color-mix(in oklch, var(--color-slab-ink) 20%, transparent); }
+  .slab-nav a::after { bottom: 0; }
 }
-.site-header.scrolled { box-shadow: 0 0.5px 0 var(--line); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: -0.02em; }
-.brand-mark {
-  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px;
-  background: var(--accent-fill);
-  color: var(--on-accent); font-size: 13px; font-weight: 700;
-  transition: transform 0.45s var(--ease-spring);
-}
-.brand:hover .brand-mark { transform: scale(1.08) rotate(-6deg); }
-
-/* ---------- Segmented control ---------- */
-.nav {
-  position: relative; display: flex; padding: 2px; border-radius: 9px; background: var(--fill);
-}
-.nav a {
-  position: relative; z-index: 1; padding: 5px 14px; border-radius: 7px;
-  text-decoration: none; font-size: 13px; font-weight: 500; color: var(--ink); white-space: nowrap;
-  transition: opacity 0.2s ease;
-}
-.nav a:hover { opacity: 0.7; }
-.nav a.active { font-weight: 600; }
-.seg-thumb {
-  position: absolute; top: 2px; bottom: 2px; left: 0; border-radius: 7px;
-  background: var(--thumb); box-shadow: var(--shadow-thumb);
-  transition: transform 0.45s var(--ease-spring);
-}
-.nav-chevron { display: none; }
-
-.header-actions { display: flex; align-items: center; gap: 12px; }
-
-/* ---------- iOS switch ---------- */
-.ios-switch {
-  position: relative; width: 51px; height: 31px; border-radius: 999px; border: 0; padding: 0; cursor: pointer;
-  background: var(--switch-off); transition: background 0.3s ease;
-}
-.ios-switch.on { background: var(--green); }
-.ios-switch-knob {
-  position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 13px; color: var(--gray-tile);
-  background: var(--knob); box-shadow: var(--shadow-knob);
-  transform-origin: left center;
-  transition: transform 0.4s var(--ease-spring);
-}
-.ios-switch.on .ios-switch-knob { transform: translateX(20px); color: var(--green-ink); transform-origin: right center; }
-/* The knob stretches on press, as on iOS, but with transform instead of width. */
-.ios-switch:active .ios-switch-knob { transform: scaleX(1.15); }
-.ios-switch.on:active .ios-switch-knob { transform: translateX(20px) scaleX(1.15); }
-
-/* ---------- Mobile: hamburger + inset grouped sheet ---------- */
-.menu-btn {
-  display: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--fill); cursor: pointer;
-  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-}
-.menu-btn span { display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 0.35s var(--ease-spring); }
-.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
-.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
-
-@media (max-width: 900px) {
-  .menu-btn { display: inline-flex; }
-  .seg-thumb { display: none; }
-  .nav {
-    position: absolute; top: 64px; left: 12px; right: 12px; flex-direction: column; padding: 0;
-    background: var(--surface); border-radius: 16px; overflow: hidden;
-    box-shadow: var(--shadow-sheet);
-    transition: opacity 0.25s ease, transform 0.35s var(--ease-spring);
-  }
-  /* Closed sheet hides only once the script that opens it is running. */
-  .js .nav:not(.open) { opacity: 0; transform: translateY(-8px) scale(0.98); pointer-events: none; visibility: hidden; transition: opacity 0.25s ease, transform 0.35s var(--ease-spring), visibility 0s 0.35s; }
-  .nav a { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; font-size: 17px; border-radius: 0; }
-  .nav a + a { box-shadow: inset 0 0.5px 0 var(--line); }
-  .nav a.active { color: var(--accent); }
-  .nav-chevron { display: inline; }
-}
-@media (max-width: 380px) { .brand-name { display: none; } }
-@media (min-width: 901px) and (max-width: 1040px) { .nav a { padding: 5px 10px; } }
+@media (max-width: 26rem) { .slab-mail { display: none; } }
