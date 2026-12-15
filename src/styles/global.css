@@ -243,8 +243,7 @@ a.list-row:hover { background: var(--fill); }
 .js .reveal:not(.visible) { opacity: 0; transform: translateY(16px); }
 
 @media (prefers-reduced-motion: reduce) {
-  html, body { overflow-x: clip; }
-html { scroll-behavior: auto; }
+  html { scroll-behavior: auto; }
   .js .reveal:not(.visible) { opacity: 1; transform: none; }
   .reveal { transition: none; }
 }
