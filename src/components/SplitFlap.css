@@ -1,0 +1,17 @@
+/* Hallmark · stamp and critique: see src/styles/global.css */
+/* genjutsu · thesis: the ~87% plate's characters flip like a departure board once, about 0.6s, when first seen; nothing else on the page moves · allowed patterns: split-flap tiles on the plate figure only */
+.flap { display: inline-flex; gap: 0.06em; font-family: var(--font-outlier); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1; white-space: pre; }
+.flap-tile { position: relative; flex: none; width: 0.72em; height: 1.04em; background: var(--color-slab); color: var(--color-slab-ink); perspective: 6em; overflow: hidden; }
+.flap-tile::before { content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: var(--color-plate); pointer-events: none; }
+.flap-half, .flap-leaf { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden; background: var(--color-slab); backface-visibility: hidden; }
+.flap-top, .flap-front { top: 0; }
+.flap-bottom, .flap-back { bottom: 0; }
+.flap-char { position: absolute; left: 0; width: 100%; height: 200%; display: flex; align-items: center; justify-content: center; }
+.flap-top .flap-char, .flap-front .flap-char { top: 0; }
+.flap-bottom .flap-char, .flap-back .flap-char { bottom: 0; }
+.flap-leaf { z-index: 2; }
+.flap-front { transform-origin: center bottom; animation: flap-front var(--flap-ms) var(--ease-in) both; }
+.flap-back { transform-origin: center top; transform: rotateX(90deg); animation: flap-back var(--flap-ms) var(--ease-out) both; }
+@keyframes flap-front { 0% { transform: rotateX(0deg); } 50%, 100% { transform: rotateX(-90deg); } }
+@keyframes flap-back { 0%, 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0deg); } }
+@media (prefers-reduced-motion: reduce) { .flap-leaf { animation: none; display: none; } }
